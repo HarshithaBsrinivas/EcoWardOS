@@ -1,0 +1,48 @@
+server:
+  port: ${BACKEND_PORT:8080}
+
+spring:
+  application:
+    name: ecowardos-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+  # Default datasource: H2 in dev, overridden by env vars for PostgreSQL in production/docker
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:ecowardos_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+# EcoWardOS Custom Properties
+ecowardos:
+  jwt:
+    # 256-bit secure secret key for HS256 algorithm
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
+  ml-service:
+    base-url: ${ML_SERVICE_URL:http://localhost:8000}
+    timeout-ms: 10000
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+
+# SpringDoc OpenAPI Documentation
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui/index.html
+    operationsSorter: method
